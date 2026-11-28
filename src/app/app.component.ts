@@ -19,16 +19,16 @@ interface HealthResponse {
     <main class="page">
       <section class="panel">
         <div class="brand"><span class="brand-mark">B</span><span>BufeStock</span></div>
-        <p class="eyebrow">SİSTEM DURUMU</p>
-        <h1>Altyapı kontrol paneli</h1>
-        <p class="subtitle">Büfe stok yönetimi için uygulama servisleri.</p>
+        <p class="eyebrow">BÜFE STOK YÖNETİMİ</p>
+        <h1>BüfeStock'a hoşgeldin Erdinç 👋</h1>
+        <p class="subtitle">Her şey hazır olduğunda stoklarını birlikte yönetmeye başlayacağız.</p>
         <div class="status-list">
           <div class="status-row"><div><span class="dot" [class.ok]="health?.backend === 'UP'"></span><strong>Backend API</strong></div><span class="status" [class.ok-text]="health?.backend === 'UP'">{{ health?.backend || 'Kontrol ediliyor' }}</span></div>
           <div class="status-row"><div><span class="dot" [class.ok]="health?.database === 'UP'"></span><strong>PostgreSQL</strong></div><span class="status" [class.ok-text]="health?.database === 'UP'">{{ health?.database || 'Kontrol ediliyor' }}</span></div>
         </div>
         <p class="database" *ngIf="health?.databaseName">Bağlı veritabanı: {{ health?.databaseName }}</p>
         <p class="error" *ngIf="error">{{ error }}</p>
-        <button (click)="checkHealth()">Yeniden kontrol et</button>
+        <button (click)="checkHealth()">Bağlantıları yeniden kontrol et</button>
         <p class="updated" *ngIf="health?.timestamp">Son kontrol: {{ health?.timestamp | date:'dd.MM.yyyy HH:mm:ss' }}</p>
       </section>
       <footer>BufeStock · İlk kurulum</footer>
