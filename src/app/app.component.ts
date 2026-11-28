@@ -69,7 +69,7 @@ interface Product {
 
           <section *ngIf="page === 'dashboard'">
             <div class="page-heading">
-              <div><div class="overline">CUMARTESİ · İŞLETME ÖZETİ</div><h1>Günaydın, Erdinç <span>✦</span></h1><p>İşletmenin bugünkü stok görünümü burada.</p></div>
+              <div><div class="overline">CUMARTESİ · İŞLETME ÖZETİ</div><h1>BüfeStock'a hoşgeldin Erdinç <span>✦</span></h1><p>İşletmenin bugünkü stok görünümü burada.</p></div>
               <button class="primary-btn" (click)="navigate('products')"><span>＋</span> Ürünleri görüntüle</button>
             </div>
 
