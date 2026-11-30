@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--green:#176b4b;--green-dark:#12543b;--green-soft:#eaf4ee;--ink:#202b25;--muted:#87938c;--line:#e9eeea;--canvas:#f7f9f7;--amber:#c88a26;--red:#cf625b}
+:root{--green:#b88952;--green-dark:#936b3e;--green-soft:#f3eadf;--ink:#242321;--muted:#9b958b;--line:#e8e1d8;--canvas:#f5f2ed;--amber:#c18b4d;--red:#c86b5c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit}
@@ -34,3 +34,51 @@ button{cursor:pointer}
 @media(max-width:1100px){.sidebar{width:220px}.main-area{margin-left:220px;width:calc(100% - 220px)}.content-wrap{padding:22px 24px}.topbar{padding:0 24px}.stats-grid{gap:10px}.stat-card{padding:14px}.health-layout{gap:20px}.category-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.sidebar{transform:translateX(-100%);transition:transform .22s ease;box-shadow:none}.sidebar.sidebar-open{transform:translateX(0);box-shadow:12px 0 35px #14251d20}.main-area{margin-left:0;width:100%}.mobile-menu{display:block}.topbar{padding:0 17px;gap:12px}.breadcrumb{flex:1}.topbar-right{gap:10px}.date-label{display:none}.content-wrap{padding:18px 17px 25px}.dashboard-grid,.lower-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.app-footer{padding:14px 17px}.page-heading h1{font-size:24px}}
 @media(max-width:520px){.demo-chip{font-size:0;padding:7px}.demo-chip i{width:6px;height:6px}.topbar-divider{display:none}.topbar{height:59px}.content-wrap{padding:15px 12px 22px}.demo-notice{font-size:9px;margin-bottom:19px}.page-heading{align-items:flex-start;gap:12px}.page-heading h1{font-size:21px}.page-heading p{max-width:230px;line-height:1.5}.page-heading>.primary-btn{font-size:9px;padding:9px 10px;white-space:nowrap;margin-top:18px}.stats-grid{gap:8px}.stat-card{min-height:108px;padding:12px}.stat-value{font-size:20px}.surface{padding:15px}.health-layout{gap:12px;justify-content:space-around}.donut-wrap{width:116px;height:116px}.donut{width:110px;height:110px}.donut:after{inset:11px}.health-legend{min-width:120px;gap:10px}.health-legend>div{font-size:9px}.movement-row{grid-template-columns:1.25fr .55fr .8fr}.movement-row>*:last-child{display:none}.stats-strip{grid-template-columns:repeat(2,1fr);row-gap:13px}.stats-strip>div:nth-child(2){border:0}.stats-strip>div{padding:0 13px}.table-toolbar{align-items:flex-start;flex-direction:column}.table-actions{width:100%}.search-box{flex:1;min-width:0}.table-actions select{max-width:120px}.category-grid{grid-template-columns:1fr 1fr;gap:8px}.category-tile{padding:13px}.category-tile h2{font-size:11px}.category-tile p{font-size:8px;min-height:24px}.soft-count{font-size:9px}.app-footer{gap:8px;flex-wrap:wrap;font-size:8px}.form-row{gap:8px}.modal-card{padding:18px}.modal-form{gap:10px}}
+
+/* BarStock hospitality identity */
+body{background:#f3f0eb;color:#252421}
+.sidebar{background:#20211f;border-right:1px solid #34342f;color:#f4eee5}
+.brand{color:#f6f0e7}
+.brand-symbol{background:#b88952;border-radius:10px}
+.brand-copy strong{color:#f7f1e8}
+.brand-copy strong span{color:#d2ad7c}
+.brand-copy small{color:#9e978b}
+.workspace{background:#2a2b28;border-color:#3a3a34}
+.workspace-avatar{background:#4a4033;color:#e1bd8d}
+.workspace-copy strong{color:#f1eadf}
+.workspace-copy small,.workspace-chevron{color:#aaa194}
+.nav-label{color:#9a9287}
+.main-nav button{color:#c2baae}
+.main-nav button:hover{background:#30312d;color:#e8c99e}
+.main-nav button.active{background:#40382e;color:#f0d2a7}
+.nav-count{background:#33332e;border-color:#4a4941;color:#d7c6ac}
+.help-card{background:#2b2b27;border-color:#414038}
+.help-card strong{color:#f0e8dc}
+.help-card p{color:#b0a79a}
+.help-icon{color:#d0a875}
+.profile{background:#20211f;border-top-color:#3c3c36;color:#eee6da}
+.profile-copy strong{color:#f0e8dc}
+.profile-copy small,.profile-more{color:#b3a99a}
+.profile-avatar,.top-avatar{background:#4b4032;color:#f0d2a7}
+.profile-pop{background:#2b2b27;border-color:#4a4941;color:#f0e8dc}
+.profile-pop small{color:#b7ad9f}
+.main-area{background:#f3f0eb}
+.topbar{background:#fbfaf8;border-bottom-color:#e7e0d7}
+.breadcrumb strong{color:#39362f}
+.demo-chip{color:#80603b;background:#f5eee4;border-color:#e9ddcb}
+.demo-chip i{background:#b88952}
+.demo-notice{background:#f7f1e8;border-color:#e9dece;color:#806b50}
+.notice-icon{border-color:#c9a77b}
+.page-heading h1{color:#282723}
+.primary-btn{background:#9b7147;border-color:#9b7147;box-shadow:0 2px 4px #79552b20}
+.primary-btn:hover{background:#805b38}
+.stat-icon.green,.stat-icon.blue,.stat-icon.amber,.stat-icon.violet{background:#f1e9df;color:#987044}
+.surface,.stat-card{border-color:#e8e1d8;box-shadow:0 3px 12px #3d302008}
+.bar-track span,.tile-progress span{background:#b88952}
+.donut{filter:saturate(.72)}
+.category-symbol{background:#f2eade;color:#987044}
+.inline-info{background:#f7f2eb;border-color:#e9dfd2}
+.inline-info>span{color:#9c7549}
+.app-footer{border-top-color:#e3dcd2;color:#9d968c}
+.modal-card{border:1px solid #e7dfd3}
+@media(max-width:800px){.sidebar{background:#20211f}}

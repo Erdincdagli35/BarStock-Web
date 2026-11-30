@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "bufestock": {
+    "barstock": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -11,7 +11,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/bufestock",
+            "outputPath": "dist/barstock",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
