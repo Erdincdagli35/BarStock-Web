@@ -60,7 +60,7 @@ export class InventoryApiService {
     return this.http.post<ProductDto>('/api/products', request);
   }
 
-  getStock() {
+  getPackagingUnits(productId: number): Observable<PackagingUnitDto[]> {\n    return this.http.get<PackagingUnitDto[]>(`/api/products/${productId}/packaging-units`);\n  }\n\n  getStock() {
     return this.http.get<Array<{
       productId: number;
       sku: string;
