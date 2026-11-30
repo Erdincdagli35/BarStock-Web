@@ -164,7 +164,7 @@ export class StockOperationsComponent implements OnInit {
   }
   private run(request:()=>any,success:string,after?:()=>void):void {
     this.clearMessages();this.busy=true;
-    request().subscribe({next:()=>{this.busy=false;this.successMessage=success;after?.();this.reload();},error:e=>{this.busy=false;this.showError(e);}});
+    request().subscribe({next:()=>{this.busy=false;this.successMessage=success;after?.();this.reload();},error:(e: unknown)=>{this.busy=false;this.showError(e);}});
   }
   private showError(error:any):void {
     const body=error?.error;
