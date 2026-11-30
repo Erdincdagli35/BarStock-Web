@@ -7,7 +7,7 @@ button{cursor:pointer}
 .app-shell{min-height:100vh;display:flex}
 .sidebar{width:248px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:25px 16px 18px;position:fixed;inset:0 auto 0 0;z-index:20}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);padding:0 9px 27px}
-.brand-symbol{width:36px;height:36px;border-radius:11px;background:var(--green);display:grid;grid-template-columns:repeat(2,6px);grid-template-rows:repeat(2,6px);gap:3px;align-content:center;justify-content:center;transform:rotate(-5deg)}
+.brand-symbol{width:40px;height:40px;flex:0 0 40px;display:block;object-fit:contain;border-radius:10px;background:transparent;transform:none}
 .brand-symbol span{background:#fff;border-radius:2px}.brand-symbol span:nth-child(2){opacity:.65}.brand-symbol span:nth-child(3){opacity:.8}
 .brand-copy{display:flex;flex-direction:column;gap:1px}.brand-copy strong{font:800 19px Manrope,sans-serif;letter-spacing:-.8px}.brand-copy strong span{color:var(--green)}.brand-copy small{font-size:8px;letter-spacing:1.6px;color:#9aa59e;font-weight:700}
 .workspace{display:flex;align-items:center;gap:10px;background:#f7f9f7;border:1px solid #edf1ed;border-radius:10px;padding:10px;margin-bottom:31px}
@@ -82,3 +82,10 @@ body{background:#f3f0eb;color:#252421}
 .app-footer{border-top-color:#e3dcd2;color:#9d968c}
 .modal-card{border:1px solid #e7dfd3}
 @media(max-width:800px){.sidebar{background:#20211f}}
+
+/* Build provenance */
+.app-footer .build-version{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #e5dccf;border-radius:6px;background:#f7f2eb;color:#7b674f;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.app-footer .build-version small{font-size:8px;font-weight:800;letter-spacing:.12em;color:#a28a6d}
+.app-footer .build-version strong{font-size:10px;font-weight:800;color:#665039}
+.app-footer .system-ready{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:520px){.app-footer .build-version{padding:4px 7px}}

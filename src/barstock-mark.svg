@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#20211f"/><path d="M17 15h30v7H17zm0 13h30v7H17zm0 13h30v7H17z" fill="#c49a68"/><path d="M23 15v35M41 15v35" stroke="#f2e7d8" stroke-width="3" opacity=".85"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">BarStock</title>
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0d19b"/>
+      <stop offset="1" stop-color="#b88952"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#20211f"/>
+  <g fill="none" stroke="url(#brass)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 13h27L25.5 29v15m0 0-8 5h16l-8-5" stroke-width="3.2"/>
+    <path d="M12 13l13.5 16L39 13" stroke-width="3.2"/>
+    <path d="M35 27v18h6V27zm10-7v25h6V20z" fill="url(#brass)" stroke="none"/>
+    <path d="M31 13l7-6" stroke-width="2.8"/>
+    <circle cx="39" cy="7" r="2.5" fill="url(#brass)" stroke="none"/>
+  </g>
+</svg>
