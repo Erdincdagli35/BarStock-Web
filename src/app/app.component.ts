@@ -129,7 +129,7 @@ interface Product {
           </section>
 
           <section *ngIf="page === 'products'">
-            <div class="page-heading"><div><div class="overline">ENVANTER YÖNETİMİ</div><h1>Ürünler</h1><p>Bar envanterindeki ürünleri, hammaddeleri ve stok seviyelerini yönet.</p></div><button class="primary-btn" (click)="openProductModal()"><span>＋</span> Yeni ürün</button></div>
+            <div class="page-heading"><div><div class="overline">ENVANTER YÖNETİMİ</div><h1>Envanter</h1><p>Bar envanterindeki ürünleri, hammaddeleri ve stok seviyelerini yönet.</p></div><button class="primary-btn" (click)="openProductModal()"><span>＋</span> Yeni ürün</button></div>
             <div class="stats-strip"><div><span>Envanter kalemi</span><strong>{{ products.length }}</strong></div><div><span>Kategori</span><strong>{{ categorySummary.length }}</strong></div><div><span>Kritik ürün</span><strong class="text-amber">{{ criticalCount }}</strong></div><div><span>Toplam stok</span><strong>{{ totalUnits | number:'1.0-0' }}</strong></div></div>
             <article class="surface table-surface">
               <div class="table-toolbar"><div><h2>Ürün listesi</h2><p>{{ filteredProducts.length }} ürün listeleniyor</p></div><div class="table-actions"><div class="search-box"><span>⌕</span><input [(ngModel)]="searchTerm" placeholder="Hammadde veya kod ara..." /></div><select [(ngModel)]="productFilter"><option value="all">Tüm durumlar</option><option value="normal">Normal</option><option value="critical">Kritik</option><option value="empty">Tükendi</option></select></div></div>
@@ -232,10 +232,10 @@ export class AppComponent {
   todayLabel = new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' }).format(new Date());
 
   products: Product[] = [
-    { id: 1, name: 'London Dry Gin 700 ml', sku: 'ICE-001', category: 'Distile İçecekler', unit: 'adet', quantity: 84, minQuantity: 24, price: 7.5 },
-    { id: 2, name: 'Tonic Water 200 ml', sku: 'ICE-002', category: 'Distile İçecekler', unit: 'adet', quantity: 18, minQuantity: 24, price: 35 },
-    { id: 3, name: 'Lime Juice 1 L', sku: 'ICE-003', category: 'Distile İçecekler', unit: 'adet', quantity: 32, minQuantity: 12, price: 12 },
-    { id: 4, name: 'Elderflower Şurubu', sku: 'ICE-004', category: 'Miks & Şuruplar', unit: 'adet', quantity: 0, minQuantity: 12, price: 30 },
+    { id: 1, name: 'London Dry Gin 700 ml', sku: 'ICE-001', category: 'Distile İçecekler', unit: 'ml', quantity: 4200, minQuantity: 24, price: 7.5 },
+    { id: 2, name: 'Tonic Water 200 ml', sku: 'ICE-002', category: 'Miks & Şuruplar', unit: 'ml', quantity: 1800, minQuantity: 24, price: 35 },
+    { id: 3, name: 'Lime Juice 1 L', sku: 'ICE-003', category: 'Miks & Şuruplar', unit: 'ml', quantity: 1200, minQuantity: 12, price: 12 },
+    { id: 4, name: 'Elderflower Şurubu', sku: 'ICE-004', category: 'Miks & Şuruplar', unit: 'ml', quantity: 0, minQuantity: 12, price: 30 },
     { id: 5, name: 'Limon', sku: 'GID-001', category: 'Miks & Şuruplar', unit: 'paket', quantity: 14, minQuantity: 8, price: 42 },
     { id: 6, name: 'Taze Nane', sku: 'GID-002', category: 'Garnitür & Taze Ürün', unit: 'g', quantity: 800, minQuantity: 2, price: 310 },
     { id: 7, name: 'Lager Bira 500 ml', sku: 'ATI-001', category: 'Garnitür & Taze Ürün', unit: 'adet', quantity: 26, minQuantity: 10, price: 32 },
@@ -252,16 +252,19 @@ export class AppComponent {
   ];
 
   categoryMeta = [
-    { name: 'İçecek', icon: '◉', description: 'Soğuk ve sıcak içecekler' },
-    { name: 'Gıda', icon: '⌁', description: 'Temel gıda ve hazırlık ürünleri' },
-    { name: 'Atıştırmalık', icon: '✳', description: 'Paketli atıştırmalıklar' },
-    { name: 'Sarf Malzeme', icon: '▧', description: 'Günlük işletme sarfları' }
+    { name: 'Distile İçecekler', icon: '◉', description: 'Cin, votka, rom, tekila ve viski' },
+    { name: 'Şarap & Köpüklü', icon: '⌁', description: 'Şarap, prosecco ve köpüklü çeşitler' },
+    { name: 'Bira', icon: '✳', description: 'Şişe, kutu ve fıçı bira' },
+    { name: 'Miks & Şuruplar', icon: '▧', description: 'Mikserler, püreler ve şuruplar' },
+    { name: 'Garnitür & Taze Ürün', icon: '✦', description: 'Meyve, ot ve kokteyl garnitürleri' },
+    { name: 'Kahve & Çay', icon: '◌', description: 'Kahve, çay ve sıcak içecek girdileri' },
+    { name: 'Sarf & Sunum', icon: '◇', description: 'Peçete, pipet, bardak ve sarf malzemeleri' }
   ];
 
   draft = { name: '', sku: '', category: 'Miks & Şuruplar', unit: 'ml', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
 
   get pageTitle(): string {
-    return ({ dashboard: 'Genel Bakış', products: 'Ürünler', stock: 'Stok Durumu', categories: 'Kategoriler', reports: 'Raporlar', operations: 'Operasyonlar' } as Record<Page, string>)[this.page];
+    return ({ dashboard: 'Genel Bakış', products: 'Envanter', stock: 'Stok Durumu', categories: 'Kategoriler', reports: 'Raporlar', operations: 'Operasyonlar' } as Record<Page, string>)[this.page];
   }
   get totalUnits(): number { return this.products.reduce((sum, product) => sum + product.quantity, 0); }
   get stockValue(): number { return this.products.reduce((sum, product) => sum + product.quantity * product.price, 0); }
