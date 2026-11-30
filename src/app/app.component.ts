@@ -26,7 +26,7 @@ interface Product {
     <div class="app-shell">
       <aside class="sidebar" [class.sidebar-open]="mobileMenuOpen">
         <a class="brand" href="#" (click)="$event.preventDefault(); navigate('dashboard')">
-          <span class="brand-symbol"><span></span><span></span><span></span><span></span></span>
+          <img class="brand-symbol" src="barstock-mark.svg" alt="BarStock" width="40" height="40">
           <span class="brand-copy"><strong>Bar<span>Stock</span></strong><small>BAR OPERASYONLARI</small></span>
         </a>
 
@@ -163,7 +163,7 @@ interface Product {
             <div class="inline-info"><span>ⓘ</span> Zaman aralığına göre stok hareketi ve tüketim raporları, gerçek hareket kayıtları oluştuğunda eklenecek.</div>
           </section>
         </div>
-        <footer class="app-footer"><span>© 2026 BarStock</span><span>Bar envanteri ve operasyon yönetimi.</span><span><i></i> Sistem arayüzü hazır</span></footer>
+        <footer class="app-footer"><span>© 2026 BarStock</span><span>Bar envanteri ve operasyon yönetimi.</span><span class="build-version" title="Çalışan sürümün Git commit kimliği"><small>BUILD</small><strong>{{ buildVersion }}</strong></span><span class="system-ready"><i></i> Sistem arayüzü hazır</span></footer>
       </main>
     </div>
 
@@ -179,10 +179,23 @@ interface Product {
 })
 export class AppComponent {
   constructor(private readonly inventoryApi: InventoryApiService) {
+    void this.loadBuildVersion();
     this.loadFromApi();
   }
 
   apiConnected = false;
+  buildVersion = 'v1.0.0+local';
+
+  private async loadBuildVersion(): Promise<void> {
+    try {
+      const response = await fetch('/version.json', { cache: 'no-store' });
+      if (!response.ok) return;
+      const metadata = await response.json() as { commit?: string };
+      if (metadata.commit) this.buildVersion = `v1.0.0+${metadata.commit.slice(0, 7)}`;
+    } catch {
+      // Keep the local fallback when build metadata is unavailable.
+    }
+  }
 
   private loadFromApi(): void {
     this.inventoryApi.getCategories().subscribe({
