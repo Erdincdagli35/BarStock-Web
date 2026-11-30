@@ -7,7 +7,7 @@ interface StockRow {
   productId: number; name: string; baseUnit: 'ML' | 'G' | 'PCS';
   locationCode: 'WAREHOUSE' | 'BAR'; locationName: string; quantityBase: number;
 }
-interface PackagingUnit { id?: number; code: string; label: string; factorToBase: number; }
+interface PackagingUnit { id: number; code: string; label: string; factorToBase: number; }
 interface CountItem { productId: number; name: string; expectedBase: number; countedBase: number | null; }
 
 type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
