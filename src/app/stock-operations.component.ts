@@ -104,7 +104,7 @@ export class StockOperationsComponent implements OnInit {
   private readonly api = inject(InventoryApiService);
   tabs: {id:OperationTab;label:string}[] = [
     {id:'transfer',label:'Transfer'}, {id:'receipt',label:'Mal kabul'},
-    {id:'recipe',label:'Reçeteler'}, {id:'sale',label:'Satış'}, {id:'count',label:'Sayım'}
+    {id:'recipe',label:'Reçeteler'}, {id:'sale',label:'Servis'}, {id:'count',label:'Sayım'}
   ];
   activeTab: OperationTab = 'transfer';
   products: ProductDto[] = [];
