@@ -1,10 +1,11 @@
-# Bar-first frontend experience
+# BarStock — frontend experience
 
 ## Product experience
-Reposition the generic stock dashboard as a bar operations workspace. Working label: **BarStock**. Do not rename GitHub repositories or Railway services during this UI refactor.
+The product name is **BarStock**. Reposition the generic stock dashboard as a bar operations workspace.
 
 ## Language and navigation
-Replace buffet-specific copy such as "Merkez Büfe", "Büfendeki ürünler" and "BüfeStock'a hoşgeldin" with bar language:
+Replace buffet-specific copy such as "Merkez Büfe", "Büfendeki ürünler" and "BüfeStock'a hoşgeldin" with BarStock and bar language:
+- BarStock
 - Bar operasyonları
 - Bar envanteri
 - Bar ürünleri
@@ -62,3 +63,6 @@ Retain the clean, modern dashboard foundation but replace buffet-themed language
 4. Add waste/spillage/staff-consumption workflows.
 5. Adapt dashboard and reports to supported backend metrics.
 6. Run tablet-focused QA and accessibility checks.
+
+## Naming and rollout
+Use **BarStock** consistently in page titles, navigation, login/registration, empty states, notifications and product-facing documentation. Existing repository names and Railway service URLs are deployment identifiers, not user-facing brand copy; keep them unchanged until a separately coordinated rename.
