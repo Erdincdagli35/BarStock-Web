@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 export type BaseUnit = 'ML' | 'G' | 'PCS';
 
 export interface CategoryDto {
-  id: number;
+  id?: number;
   name: string;
 }
 
