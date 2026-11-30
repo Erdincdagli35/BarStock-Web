@@ -6,4 +6,4 @@ The application experience is designed for bar inventory, ingredients, menu reci
 
 Product experience: [docs/BAR_FRONTEND_EXPERIENCE.md](docs/BAR_FRONTEND_EXPERIENCE.md)
 
-> Repository name remains BufeStock-FE during the coordinated product transition. The customer-facing product name is BarStock.
+> Repository name remains BarStock-FE during the coordinated product transition. The customer-facing product name is BarStock.
