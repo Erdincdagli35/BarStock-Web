@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { InventoryApiService, ProductDto } from './services/inventory-api.service';
 import { FormsModule } from '@angular/forms';
 
 type Page = 'dashboard' | 'products' | 'stock' | 'categories' | 'reports';
@@ -57,7 +58,7 @@ interface Product {
           <button class="mobile-menu" (click)="mobileMenuOpen = !mobileMenuOpen" aria-label="Menüyü aç">☰</button>
           <div class="breadcrumb"><span>Merkez Büfe</span><b>/</b><strong>{{ pageTitle }}</strong></div>
           <div class="topbar-right">
-            <span class="demo-chip"><i></i> ÖRNEK GÖRÜNÜM</span>
+            <span class="demo-chip"><i></i> {{ apiConnected ? 'CANLI VERİ' : 'ÖRNEK GÖRÜNÜM' }}</span>
             <span class="topbar-divider"></span>
             <div class="date-label"><span class="date-icon">◷</span>{{ todayLabel }}</div>
             <button class="top-avatar" title="Erdinç Dağlı">ED</button>
@@ -65,7 +66,7 @@ interface Product {
         </header>
 
         <div class="content-wrap">
-          <div class="demo-notice"><span class="notice-icon">i</span><span>Bu ekran örnek verilerle hazırlanmıştır. Backend bağlantısı yarın tamamlandığında kayıtlar canlı veritabanından gelecektir.</span><button (click)="noticeVisible = false" aria-label="Bildirimi kapat">×</button></div>
+          <div class="demo-notice"><span class="notice-icon">i</span><span>{{ apiConnected ? 'Backend bağlantısı etkin. Ürün ve stok bilgileri veritabanından yükleniyor.' : 'Backend bağlantısı kurulamadı; örnek veriler gösteriliyor.' }}</span><button (click)="noticeVisible = false" aria-label="Bildirimi kapat">×</button></div>
 
           <section *ngIf="page === 'dashboard'">
             <div class="page-heading">
@@ -77,7 +78,7 @@ interface Product {
               <article class="stat-card"><div class="stat-top"><span>Toplam ürün</span><span class="stat-icon green">▦</span></div><div class="stat-value">{{ products.length }} <small>ürün</small></div><div class="stat-foot"><span class="trend neutral">●</span> Kayıtlı ürün çeşidi</div></article>
               <article class="stat-card"><div class="stat-top"><span>Stokta bulunan</span><span class="stat-icon blue">▤</span></div><div class="stat-value">{{ totalUnits | number:'1.0-0' }} <small>birim</small></div><div class="stat-foot">Tüm ürünlerdeki toplam miktar</div></article>
               <article class="stat-card"><div class="stat-top"><span>Kritik stok</span><span class="stat-icon amber">!</span></div><div class="stat-value">{{ criticalCount }} <small>ürün</small></div><div class="stat-foot"><span class="trend warning">Dikkat</span> Minimum seviyenin altında</div></article>
-              <article class="stat-card"><div class="stat-top"><span>Stok değeri</span><span class="stat-icon violet">₺</span></div><div class="stat-value">{{ stockValue | currency:'TRY':'symbol-narrow':'1.0-0':'tr-TR' }}</div><div class="stat-foot">Mevcut miktar × birim fiyat</div></article>
+              <article class="stat-card"><div class="stat-top"><span>Stok değeri</span><span class="stat-icon violet">₺</span></div><div class="stat-value">{{ stockValue | currency:'EUR':'symbol':'1.0-0':'tr-TR' }}</div><div class="stat-foot">Mevcut miktar × birim fiyat</div></article>
             </div>
 
             <div class="dashboard-grid">
@@ -139,7 +140,7 @@ interface Product {
             <div class="page-heading"><div><div class="overline">ENVANTER KONTROLÜ</div><h1>Stok durumu</h1><p>Mevcut miktarları, kritik seviyeleri ve stok ihtiyaçlarını takip et.</p></div><button class="primary-btn" (click)="stockInfoOpen = !stockInfoOpen">＋ Stok hareketi</button></div>
             <div class="inline-info" *ngIf="stockInfoOpen"><span>ⓘ</span> Stok giriş/çıkış ve parti (lot) bazlı FEFO işlemleri backend geliştirmesiyle yarın etkinleştirilecek.</div>
             <div class="stats-strip"><div><span>Toplam birim</span><strong>{{ totalUnits | number:'1.0-0' }}</strong></div><div><span>Normal stok</span><strong class="text-green">{{ healthyCount }}</strong></div><div><span>Kritik stok</span><strong class="text-amber">{{ criticalCount }}</strong></div><div><span>Stokta yok</span><strong class="text-red">{{ emptyCount }}</strong></div></div>
-            <article class="surface table-surface"><div class="table-toolbar"><div><h2>Stok seviyeleri</h2><p>Minimum stok miktarına göre durum</p></div><div class="search-box"><span>⌕</span><input [(ngModel)]="searchTerm" placeholder="Ürün ara..." /></div></div>
+            <article class="surface table-surface"><div class="table-toolbar"><div><h2>Stok seviyeleri</h2><p>Seviye = mevcut stok / (minimum stok × 2), en fazla %100</p></div><div class="search-box"><span>⌕</span><input [(ngModel)]="searchTerm" placeholder="Ürün ara..." /></div></div>
               <div class="data-table-wrap"><table class="data-table"><thead><tr><th>ÜRÜN</th><th>KATEGORİ</th><th>MEVCUT STOK</th><th>MİNİMUM STOK</th><th>SEVİYE</th><th>DURUM</th></tr></thead><tbody><tr *ngFor="let product of filteredProducts"><td><div class="table-product"><span>{{ product.name.slice(0,1) }}</span><strong>{{ product.name }}</strong></div></td><td>{{ product.category }}</td><td><strong>{{ product.quantity }}</strong> {{ product.unit }}</td><td>{{ product.minQuantity }} {{ product.unit }}</td><td><div class="level-cell"><div class="level-track"><span [class.level-low]="productStatus(product) !== 'Normal'" [style.width.%]="stockLevel(product)"></span></div><small>{{ stockLevel(product) }}%</small></div></td><td><span class="status-badge" [class.healthy-badge]="productStatus(product) === 'Normal'" [class.empty-badge]="productStatus(product) === 'Tükendi'">{{ productStatus(product) }}</span></td></tr></tbody></table></div>
               <div class="table-footer"><span>Stok seviyeleri örnek veriler üzerinden gösterilir.</span><span>{{ filteredProducts.length }} ürün</span></div>
             </article>
@@ -165,7 +166,7 @@ interface Product {
     <div class="modal-backdrop" *ngIf="productModalOpen" (click)="closeProductModal()">
       <section class="modal-card" (click)="$event.stopPropagation()">
         <div class="modal-head"><div><span class="overline">ENVANTERE EKLE</span><h2>Yeni ürün</h2><p>Ürün kartı için temel bilgileri gir.</p></div><button class="modal-close" (click)="closeProductModal()">×</button></div>
-        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>paket</option><option>şişe</option><option>kg</option><option>litre</option></select></label><label>Birim fiyat (₺)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div></div>
+        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option></select></label><label>Birim fiyat (€)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div></div>
         <div class="modal-note">Bu önizleme yalnızca ekran üzerinde çalışır; henüz backend'e kaydedilmez.</div>
         <div class="modal-actions"><button class="cancel-btn" (click)="closeProductModal()">Vazgeç</button><button class="primary-btn" [disabled]="!draft.name.trim()" (click)="saveDraft()">Örnek ürünü ekle</button></div>
       </section>
@@ -173,6 +174,49 @@ interface Product {
   `
 })
 export class AppComponent {
+  constructor(private readonly inventoryApi: InventoryApiService) {
+    this.loadFromApi();
+  }
+
+  apiConnected = false;
+
+  private loadFromApi(): void {
+    this.inventoryApi.getCategories().subscribe({
+      next: rows => {
+        const icons = ['◉', '⌁', '✳', '▧'];
+        this.categoryMeta = rows.map((category, index) => ({
+          id: category.id,
+          name: category.name,
+          icon: icons[index % icons.length],
+          description: 'Ürün kategorisi'
+        }));
+      }
+    });
+    this.refreshProducts();
+  }
+
+  private refreshProducts(): void {
+    this.inventoryApi.getProducts().subscribe({
+      next: rows => {
+        this.products = rows.map(row => this.toProduct(row));
+        this.apiConnected = true;
+      },
+      error: () => { this.apiConnected = false; }
+    });
+  }
+
+  private toProduct(row: ProductDto): Product {
+    return {
+      id: row.id,
+      name: row.name,
+      sku: row.sku,
+      category: row.category ?? 'Diğer',
+      unit: row.baseUnit === 'ML' ? 'ml' : row.baseUnit === 'G' ? 'g' : 'adet',
+      quantity: row.totalStockBase,
+      minQuantity: row.minStockBase,
+      price: row.costPerBaseUnitEur
+    };
+  }
   page: Page = 'dashboard';
   mobileMenuOpen = false;
   profileOpen = false;
@@ -264,7 +308,21 @@ export class AppComponent {
   closeProductModal(): void { this.productModalOpen = false; }
   saveDraft(): void {
     if (!this.draft.name.trim()) return;
-    this.products = [...this.products, { ...this.draft, id: Math.max(...this.products.map(p => p.id), 0) + 1 }];
-    this.productModalOpen = false;
+    const category = this.categoryMeta.find(item => item.name === this.draft.category) as (typeof this.categoryMeta[number] & { id?: number }) | undefined;
+    const baseUnit = this.draft.unit === 'ml' ? 'ML' : this.draft.unit === 'g' ? 'G' : 'PCS';
+    this.inventoryApi.createProduct({
+      sku: this.draft.sku,
+      name: this.draft.name.trim(),
+      categoryId: category?.id ?? null,
+      baseUnit,
+      minStockBase: this.draft.minQuantity,
+      costPerBaseUnitEur: this.draft.price,
+      packagingUnits: []
+    }).subscribe({
+      next: () => {
+        this.productModalOpen = false;
+        this.refreshProducts();
+      }
+    });
   }
 }
