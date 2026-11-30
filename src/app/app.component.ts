@@ -320,13 +320,15 @@ export class AppComponent {
       name: this.draft.name.trim(),
       categoryId: category?.id ?? null,
       baseUnit,
-      minStockBase: this.draft.minQuantity,
-      costPerBaseUnitEur: this.draft.price,
-      initialStockBase: this.draft.quantity,
+      minStockBase: this.draft.minQuantity * unitFactor,
+      costPerBaseUnitEur: this.draft.price / unitFactor,
+      initialStockBase: this.draft.quantity * unitFactor,
       initialLocationCode: 'WAREHOUSE',
       packagingUnits: baseUnit === 'ML' ? [
         { code: 'BOTTLE', label: `Şişe (${this.draft.bottleMl} ml)`, factorToBase: this.draft.bottleMl },
         { code: 'CASE', label: `Koli (${this.draft.bottlesPerCase} × ${this.draft.bottleMl} ml)`, factorToBase: this.draft.bottleMl * this.draft.bottlesPerCase }
+      ] : baseUnit === 'G' && this.draft.unit === 'kg' ? [
+        { code: 'KG', label: 'Kilogram (1 kg)', factorToBase: 1000 }
       ] : []
     }).subscribe({
       next: () => {
