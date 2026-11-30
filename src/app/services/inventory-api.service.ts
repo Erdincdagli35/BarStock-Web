@@ -35,6 +35,8 @@ export interface ProductCreateRequest {
   baseUnit: BaseUnit;
   minStockBase: number;
   costPerBaseUnitEur: number;
+  initialStockBase: number;
+  initialLocationCode: 'WAREHOUSE' | 'BAR';
   packagingUnits: PackagingUnitDto[];
 }
 
