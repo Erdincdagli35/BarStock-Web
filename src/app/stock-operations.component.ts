@@ -7,7 +7,7 @@ interface StockRow {
   productId: number; name: string; baseUnit: 'ML' | 'G' | 'PCS';
   locationCode: 'WAREHOUSE' | 'BAR'; locationName: string; quantityBase: number;
 }
-interface PackagingUnit { id: number; code: string; label: string; factorToBase: number; }
+interface PackagingUnit { id?: number; code: string; label: string; factorToBase: number; }
 interface CountItem { productId: number; name: string; expectedBase: number; countedBase: number | null; }
 
 type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
@@ -125,7 +125,7 @@ export class StockOperationsComponent implements OnInit {
   ngOnInit():void { this.reload(); }
   selectTab(tab:OperationTab):void { this.activeTab=tab;this.clearMessages(); }
   reload():void {
-    this.api.getProducts().subscribe({next:rows=>this.products=rows,error:e=>this.showError(e)});
+    this.api.getProducts().subscribe({next:rows=>this.products=rows,error:(e: unknown)=>this.showError(e)});
     this.api.getStock().subscribe({next:rows=>this.stockRows=rows as StockRow[],error:e=>this.showError(e)});
   }
   unitLabel(unit:string):string { return unit==='ML'?'ml':unit==='G'?'g':'adet'; }
