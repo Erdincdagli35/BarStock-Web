@@ -16,7 +16,7 @@
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
-            "assets": [],
+            "assets": [{ "glob": "barstock-mark.svg", "input": "src", "output": "/" }],
             "styles": ["src/styles.css"]
           },
           "configurations": {
