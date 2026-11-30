@@ -4,6 +4,12 @@ server {
   root /usr/share/nginx/html;
   index index.html;
 
+  location = /version.json {
+    default_type application/json;
+    add_header Cache-Control "no-store";
+    return 200 '{"commit":"${RAILWAY_GIT_COMMIT_SHA}"}';
+  }
+
   location /api/ {
     proxy_pass https://${BACKEND_HOST}/api/;
     proxy_ssl_server_name on;
