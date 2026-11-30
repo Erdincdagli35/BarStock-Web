@@ -133,7 +133,7 @@ export class StockOperationsComponent implements OnInit {
   loadPackaging(id:number|null):void {
     this.packagingUnits=[];
     this.receipt.packagingUnitId=null;
-    if(id) this.api.getPackagingUnits(id).subscribe({next:rows=>this.packagingUnits=rows,error:e=>this.showError(e)});
+    if(id) this.api.getPackagingUnits(id).subscribe({next:rows=>this.packagingUnits=rows.filter(row=>row.id!==undefined).map(row=>({ ...row, id:row.id as number })),error:e=>this.showError(e)});
   }
   submitTransfer():void {
     this.run(()=>this.api.transferStock({sourceLocationCode:this.transfer.sourceLocationCode,destinationLocationCode:this.transfer.destinationLocationCode,lines:[{productId:this.transfer.productId,quantityBase:this.transfer.quantityBase}]}),'Transfer tamamlandı.');
