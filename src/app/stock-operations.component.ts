@@ -66,7 +66,7 @@ type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
           <label>Miktar ({{selectedProductUnit(line.ingredientProductId)}})<input type="number" min="0.001" step="0.001" [(ngModel)]="line.quantityBase" [name]="'qty'+i"></label>
           <button class="remove" type="button" (click)="removeRecipeLine(i)" [disabled]="recipe.items.length===1">×</button>
         </div></div>
-        <div class="actions"><button class="secondary" type="button" (click)="addRecipeLine()">＋ İçerik ekle</button><button class="primary" [disabled]="busy || !recipe.saleProductId || !recipe.items.length || recipe.items.some(x=>!x.ingredientProductId || x.quantityBase<=0)" (click)="saveRecipe()">Reçeteyi kaydet</button></div>
+        <div class="actions"><button class="secondary" type="button" (click)="addRecipeLine()">＋ İçerik ekle</button><button class="primary" [disabled]="busy || recipeInvalid" (click)="saveRecipe()">Reçeteyi kaydet</button></div>
       </section>
 
       <section class="panel" *ngIf="activeTab==='sale'">
@@ -90,7 +90,7 @@ type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
           <div class="count-banner">Sayım #{{countId}} · Beklenen ve fiili miktarları karşılaştır.</div>
           <div class="count-row count-head"><span>ÜRÜN</span><span>BEKLENEN</span><span>SAYILAN</span></div>
           <div class="count-row" *ngFor="let item of countItems"><strong>{{item.name}}</strong><span>{{item.expectedBase | number:'1.0-3'}}</span><input type="number" min="0" step="0.001" [(ngModel)]="item.countedBase" [name]="'count'+item.productId" placeholder="Sayım miktarı"></div>
-          <button class="primary" [disabled]="busy || countItems.some(x=>x.countedBase===null || x.countedBase! < 0)" (click)="completeCount()">Sayımı onayla ve farkları düzelt</button>
+          <button class="primary" [disabled]="busy || countInvalid" (click)="completeCount()">Sayımı onayla ve farkları düzelt</button>
         </div>
       </section>
       <div class="loading" *ngIf="busy">İşlem backend'e gönderiliyor…</div>
@@ -120,6 +120,8 @@ export class StockOperationsComponent implements OnInit {
   countLocation:'WAREHOUSE'|'BAR'='BAR';
   countId:number|null=null;
   countItems:CountItem[]=[];
+  get recipeInvalid():boolean { return !this.recipe.saleProductId || !this.recipe.items.length || this.recipe.items.some(x=>!x.ingredientProductId || x.quantityBase<=0); }
+  get countInvalid():boolean { return this.countItems.some(x=>x.countedBase===null || x.countedBase<0); }
   ngOnInit():void { this.reload(); }
   selectTab(tab:OperationTab):void { this.activeTab=tab;this.clearMessages(); }
   reload():void {
