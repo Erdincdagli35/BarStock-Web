@@ -19,8 +19,8 @@ type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
   template: `
     <section class="ops">
       <header class="ops-heading">
-        <div><span class="eyebrow">STOK VE SATIŞ İŞLEMLERİ</span><h1>Operasyon merkezi</h1>
-          <p>Depo ve bar hareketlerini gerçek zamanlı olarak backend üzerinden yönet.</p></div>
+        <div><span class="eyebrow">BAR STOK VE SERVİS İŞLEMLERİ</span><h1>Bar operasyonları</h1>
+          <p>Mal kabul, bar transferi, reçete tüketimi ve sayım akışlarını tek merkezden yönet.</p></div>
         <button class="refresh" type="button" (click)="reload()">↻ Yenile</button>
       </header>
       <nav class="tabs" aria-label="Stok operasyonları">
@@ -34,7 +34,7 @@ type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
         <div class="form-grid">
           <label>Kaynak lokasyon<select [(ngModel)]="transfer.sourceLocationCode"><option value="WAREHOUSE">Depo</option><option value="BAR">Bar</option></select></label>
           <label>Hedef lokasyon<select [(ngModel)]="transfer.destinationLocationCode"><option value="BAR">Bar</option><option value="WAREHOUSE">Depo</option></select></label>
-          <label>Ürün<select [(ngModel)]="transfer.productId"><option [ngValue]="null">Ürün seç</option><option *ngFor="let p of products" [ngValue]="p.id">{{p.name}} ({{unitLabel(p.baseUnit)}})</option></select></label>
+          <label>Envanter kalemi<select [(ngModel)]="transfer.productId"><option [ngValue]="null">Envanter kalemi seç</option><option *ngFor="let p of products" [ngValue]="p.id">{{p.name}} ({{unitLabel(p.baseUnit)}})</option></select></label>
           <label>Miktar ({{selectedProductUnit(transfer.productId)}})<input type="number" min="0.001" step="0.001" [(ngModel)]="transfer.quantityBase"></label>
         </div>
         <p class="hint" *ngIf="transfer.sourceLocationCode===transfer.destinationLocationCode">Kaynak ve hedef lokasyon farklı olmalıdır.</p>
@@ -47,7 +47,7 @@ type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
         <div class="form-grid">
           <label>Fatura numarası<input [(ngModel)]="receipt.invoiceNumber" placeholder="FTR-2026-001"></label>
           <label>Stok lokasyonu<select [(ngModel)]="receipt.locationCode"><option value="WAREHOUSE">Depo</option><option value="BAR">Bar</option></select></label>
-          <label>Ürün<select [(ngModel)]="receipt.productId" (ngModelChange)="loadPackaging($event)"><option [ngValue]="null">Ürün seç</option><option *ngFor="let p of products" [ngValue]="p.id">{{p.name}}</option></select></label>
+          <label>Envanter kalemi<select [(ngModel)]="receipt.productId" (ngModelChange)="loadPackaging($event)"><option [ngValue]="null">Envanter kalemi seç</option><option *ngFor="let p of products" [ngValue]="p.id">{{p.name}}</option></select></label>
           <label>Paket birimi<select [(ngModel)]="receipt.packagingUnitId"><option [ngValue]="null">Temel birim ({{selectedProductUnit(receipt.productId)}})</option><option *ngFor="let u of packagingUnits" [ngValue]="u.id">{{u.label}} (×{{u.factorToBase}})</option></select></label>
           <label>Faturadaki miktar<input type="number" min="0" step="0.001" [(ngModel)]="receipt.expectedQuantity"></label>
           <label>Gerçekte gelen miktar<input type="number" min="0" step="0.001" [(ngModel)]="receipt.receivedQuantity"></label>
@@ -59,10 +59,10 @@ type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
       </section>
 
       <section class="panel" *ngIf="activeTab==='recipe'">
-        <div class="panel-title"><div><h2>Ürün reçetesi</h2><p>Satılan ürün başına tüketilecek hammadde miktarlarını temel birimle tanımla.</p></div></div>
-        <label class="wide-label">Satış ürünü<select [(ngModel)]="recipe.saleProductId"><option [ngValue]="null">Satış ürünü seç</option><option *ngFor="let p of products" [ngValue]="p.id">{{p.name}}</option></select></label>
+        <div class="panel-title"><div><h2>Envanter kalemi reçetesi</h2><p>Menüden servis edilen ürün başına tüketilecek hammadde miktarlarını temel birimle tanımla.</p></div></div>
+        <label class="wide-label">Menü ürünü<select [(ngModel)]="recipe.saleProductId"><option [ngValue]="null">Menü ürünü seç</option><option *ngFor="let p of products" [ngValue]="p.id">{{p.name}}</option></select></label>
         <div class="recipe-list"><div class="recipe-row" *ngFor="let line of recipe.items; let i=index">
-          <label>İçerik ürünü<select [(ngModel)]="line.ingredientProductId" [name]="'ingredient'+i"><option [ngValue]="null">Hammadde seç</option><option *ngFor="let p of products" [ngValue]="p.id" [disabled]="p.id===recipe.saleProductId">{{p.name}}</option></select></label>
+          <label>İçerik ürünü<select [(ngModel)]="line.ingredientProductId" [name]="'ingredient'+i"><option [ngValue]="null">Bileşen seç</option><option *ngFor="let p of products" [ngValue]="p.id" [disabled]="p.id===recipe.saleProductId">{{p.name}}</option></select></label>
           <label>Miktar ({{selectedProductUnit(line.ingredientProductId)}})<input type="number" min="0.001" step="0.001" [(ngModel)]="line.quantityBase" [name]="'qty'+i"></label>
           <button class="remove" type="button" (click)="removeRecipeLine(i)" [disabled]="recipe.items.length===1">×</button>
         </div></div>
@@ -70,14 +70,14 @@ type OperationTab = 'transfer' | 'receipt' | 'recipe' | 'sale' | 'count';
       </section>
 
       <section class="panel" *ngIf="activeTab==='sale'">
-        <div class="panel-title"><div><h2>Satış kaydı</h2><p>Satış onaylandığında reçetedeki tüm hammaddeler seçilen lokasyondan FEFO sırasıyla düşülür.</p></div></div>
+        <div class="panel-title"><div><h2>Servis kaydı</h2><p>Servis onaylandığında reçetedeki tüm hammaddeler seçilen lokasyondan FEFO sırasıyla düşülür.</p></div></div>
         <div class="form-grid">
-          <label>Satılan ürün<select [(ngModel)]="sale.saleProductId"><option [ngValue]="null">Ürün seç</option><option *ngFor="let p of products" [ngValue]="p.id">{{p.name}}</option></select></label>
-          <label>Satış adedi<input type="number" min="1" step="1" [(ngModel)]="sale.quantity"></label>
+          <label>Menüden servis edilen ürün<select [(ngModel)]="sale.saleProductId"><option [ngValue]="null">Envanter kalemi seç</option><option *ngFor="let p of products" [ngValue]="p.id">{{p.name}}</option></select></label>
+          <label>Servis adedi<input type="number" min="1" step="1" [(ngModel)]="sale.quantity"></label>
           <label>Stok lokasyonu<select [(ngModel)]="sale.locationCode"><option value="BAR">Bar</option><option value="WAREHOUSE">Depo</option></select></label>
         </div>
         <div class="hint">Yetersiz stok veya tanımlanmamış reçete durumunda backend işlemi reddeder; stok hareketi kısmen uygulanmaz.</div>
-        <button class="primary" [disabled]="busy || !sale.saleProductId || sale.quantity<1" (click)="recordSale()">Satışı kaydet ve stoğu düş</button>
+        <button class="primary" [disabled]="busy || !sale.saleProductId || sale.quantity<1" (click)="recordSale()">Servisi kaydet ve reçete stoğunu düş</button>
       </section>
 
       <section class="panel" *ngIf="activeTab==='count'">
@@ -149,7 +149,7 @@ export class StockOperationsComponent implements OnInit {
   }
   recordSale():void {
     if(!this.sale.saleProductId)return;
-    this.run(()=>this.api.recordSale(this.sale.saleProductId!,this.sale.quantity,this.sale.locationCode),'Satış kaydedildi; reçete hammaddeleri stoktan düşüldü.');
+    this.run(()=>this.api.recordSale(this.sale.saleProductId!,this.sale.quantity,this.sale.locationCode),'Servis kaydedildi; reçete hammaddeleri stoktan düşüldü.');
   }
   startCount():void {
     this.clearMessages();this.busy=true;
