@@ -27,20 +27,20 @@ interface Product {
       <aside class="sidebar" [class.sidebar-open]="mobileMenuOpen">
         <a class="brand" href="#" (click)="$event.preventDefault(); navigate('dashboard')">
           <span class="brand-symbol"><span></span><span></span><span></span><span></span></span>
-          <span class="brand-copy"><strong>büfe<span>stock</span></strong><small>STOK YÖNETİMİ</small></span>
+          <span class="brand-copy"><strong>Bar<span>Stock</span></strong><small>BAR OPERASYONLARI</small></span>
         </a>
 
         <div class="workspace">
           <div class="workspace-avatar">B</div>
-          <div class="workspace-copy"><strong>Merkez Büfe</strong><small>İşletme alanı</small></div>
+          <div class="workspace-copy"><strong>Ana Bar</strong><small>İşletme alanı</small></div>
           <span class="workspace-chevron">⌄</span>
         </div>
 
         <div class="nav-label">ÇALIŞMA ALANI</div>
         <nav class="main-nav" aria-label="Ana menü">
           <button [class.active]="page === 'dashboard'" (click)="navigate('dashboard')"><span class="nav-icon">⌂</span><span>Genel Bakış</span></button>
-          <button [class.active]="page === 'products'" (click)="navigate('products')"><span class="nav-icon">▦</span><span>Ürünler</span><span class="nav-count">{{ products.length }}</span></button>
-          <button [class.active]="page === 'stock'" (click)="navigate('stock')"><span class="nav-icon">▤</span><span>Stok Durumu</span><span class="nav-dot"></span></button>
+          <button [class.active]="page === 'products'" (click)="navigate('products')"><span class="nav-icon">▦</span><span>Envanter</span><span class="nav-count">{{ products.length }}</span></button>
+          <button [class.active]="page === 'stock'" (click)="navigate('stock')"><span class="nav-icon">▤</span><span>Stok & Lokasyon</span><span class="nav-dot"></span></button>
           <button [class.active]="page === 'categories'" (click)="navigate('categories')"><span class="nav-icon">◫</span><span>Kategoriler</span></button>
           <button [class.active]="page === 'reports'" (click)="navigate('reports')"><span class="nav-icon">▥</span><span>Raporlar</span></button>
           <button [class.active]="page === 'operations'" (click)="navigate('operations')"><span class="nav-icon">⇄</span><span>Operasyonlar</span></button>
@@ -58,7 +58,7 @@ interface Product {
       <main class="main-area">
         <header class="topbar">
           <button class="mobile-menu" (click)="mobileMenuOpen = !mobileMenuOpen" aria-label="Menüyü aç">☰</button>
-          <div class="breadcrumb"><span>Merkez Büfe</span><b>/</b><strong>{{ pageTitle }}</strong></div>
+          <div class="breadcrumb"><span>Ana Bar</span><b>/</b><strong>{{ pageTitle }}</strong></div>
           <div class="topbar-right">
             <span class="demo-chip"><i></i> {{ apiConnected ? 'CANLI VERİ' : 'ÖRNEK GÖRÜNÜM' }}</span>
             <span class="topbar-divider"></span>
@@ -72,13 +72,13 @@ interface Product {
 
           <section *ngIf="page === 'dashboard'">
             <div class="page-heading">
-              <div><div class="overline">CUMARTESİ · İŞLETME ÖZETİ</div><h1>BüfeStock'a hoşgeldin Erdinç <span>✦</span></h1><p>İşletmenin bugünkü stok görünümü burada.</p></div>
-              <button class="primary-btn" (click)="navigate('products')"><span>＋</span> Ürünleri görüntüle</button>
+              <div><div class="overline">CUMARTESİ · İŞLETME ÖZETİ</div><h1>BarStock'a hoş geldin Erdinç <span>✦</span></h1><p>İşletmenin bugünkü stok görünümü burada.</p></div>
+              <button class="primary-btn" (click)="navigate('products')"><span>＋</span> Envanteri görüntüle</button>
             </div>
 
             <div class="stats-grid">
-              <article class="stat-card"><div class="stat-top"><span>Toplam ürün</span><span class="stat-icon green">▦</span></div><div class="stat-value">{{ products.length }} <small>ürün</small></div><div class="stat-foot"><span class="trend neutral">●</span> Kayıtlı ürün çeşidi</div></article>
-              <article class="stat-card"><div class="stat-top"><span>Stokta bulunan</span><span class="stat-icon blue">▤</span></div><div class="stat-value">{{ totalUnits | number:'1.0-0' }} <small>birim</small></div><div class="stat-foot">Tüm ürünlerdeki toplam miktar</div></article>
+              <article class="stat-card"><div class="stat-top"><span>Envanter kalemi</span><span class="stat-icon green">▦</span></div><div class="stat-value">{{ products.length }} <small>ürün</small></div><div class="stat-foot"><span class="trend neutral">●</span> Kayıtlı envanter kalemi</div></article>
+              <article class="stat-card"><div class="stat-top"><span>Stokta bulunan</span><span class="stat-icon blue">▤</span></div><div class="stat-value">{{ totalUnits | number:'1.0-0' }} <small>birim</small></div><div class="stat-foot">Tüm hammaddelerdeki toplam miktar</div></article>
               <article class="stat-card"><div class="stat-top"><span>Kritik stok</span><span class="stat-icon amber">!</span></div><div class="stat-value">{{ criticalCount }} <small>ürün</small></div><div class="stat-foot"><span class="trend warning">Dikkat</span> Minimum seviyenin altında</div></article>
               <article class="stat-card"><div class="stat-top"><span>Stok değeri</span><span class="stat-icon violet">€</span></div><div class="stat-value">{{ stockValue | currency:'EUR':'symbol':'1.0-0':'tr-TR' }}</div><div class="stat-foot">Mevcut miktar × birim fiyat</div></article>
             </div>
@@ -114,7 +114,7 @@ interface Product {
 
             <div class="lower-grid">
               <article class="surface movement-card">
-                <div class="section-head"><div><h2>Son stok hareketleri</h2><p>Örnek hareket kayıtları</p></div><button class="text-btn" (click)="navigate('stock')">Stok yönetimi <span>→</span></button></div>
+                <div class="section-head"><div><h2>Son stok hareketleri</h2><p>Son kaydedilen stok hareketleri</p></div><button class="text-btn" (click)="navigate('stock')">Stok yönetimi <span>→</span></button></div>
                 <div class="movement-table">
                   <div class="movement-row movement-header"><span>ÜRÜN</span><span>İŞLEM</span><span>MİKTAR</span><span>TARİH</span></div>
                   <div class="movement-row" *ngFor="let movement of movements"><span class="movement-product"><i>{{ movement.name.slice(0,1) }}</i><strong>{{ movement.name }}</strong></span><span><em [class.in]="movement.type === 'Giriş'" [class.out]="movement.type === 'Çıkış'">{{ movement.type }}</em></span><span class="movement-amount" [class.positive]="movement.type === 'Giriş'">{{ movement.type === 'Giriş' ? '+' : '−' }}{{ movement.amount }} {{ movement.unit }}</span><span class="movement-date">{{ movement.date }}</span></div>
@@ -129,10 +129,10 @@ interface Product {
           </section>
 
           <section *ngIf="page === 'products'">
-            <div class="page-heading"><div><div class="overline">ENVANTER YÖNETİMİ</div><h1>Ürünler</h1><p>Büfendeki ürünleri ve temel stok bilgilerini yönet.</p></div><button class="primary-btn" (click)="openProductModal()"><span>＋</span> Yeni ürün</button></div>
-            <div class="stats-strip"><div><span>Toplam ürün</span><strong>{{ products.length }}</strong></div><div><span>Kategori</span><strong>{{ categorySummary.length }}</strong></div><div><span>Kritik ürün</span><strong class="text-amber">{{ criticalCount }}</strong></div><div><span>Toplam stok</span><strong>{{ totalUnits | number:'1.0-0' }}</strong></div></div>
+            <div class="page-heading"><div><div class="overline">ENVANTER YÖNETİMİ</div><h1>Ürünler</h1><p>Bar envanterindeki ürünleri, hammaddeleri ve stok seviyelerini yönet.</p></div><button class="primary-btn" (click)="openProductModal()"><span>＋</span> Yeni ürün</button></div>
+            <div class="stats-strip"><div><span>Envanter kalemi</span><strong>{{ products.length }}</strong></div><div><span>Kategori</span><strong>{{ categorySummary.length }}</strong></div><div><span>Kritik ürün</span><strong class="text-amber">{{ criticalCount }}</strong></div><div><span>Toplam stok</span><strong>{{ totalUnits | number:'1.0-0' }}</strong></div></div>
             <article class="surface table-surface">
-              <div class="table-toolbar"><div><h2>Ürün listesi</h2><p>{{ filteredProducts.length }} ürün listeleniyor</p></div><div class="table-actions"><div class="search-box"><span>⌕</span><input [(ngModel)]="searchTerm" placeholder="Ürün veya kod ara..." /></div><select [(ngModel)]="productFilter"><option value="all">Tüm durumlar</option><option value="normal">Normal</option><option value="critical">Kritik</option><option value="empty">Tükendi</option></select></div></div>
+              <div class="table-toolbar"><div><h2>Ürün listesi</h2><p>{{ filteredProducts.length }} ürün listeleniyor</p></div><div class="table-actions"><div class="search-box"><span>⌕</span><input [(ngModel)]="searchTerm" placeholder="Hammadde veya kod ara..." /></div><select [(ngModel)]="productFilter"><option value="all">Tüm durumlar</option><option value="normal">Normal</option><option value="critical">Kritik</option><option value="empty">Tükendi</option></select></div></div>
               <div class="data-table-wrap"><table class="data-table"><thead><tr><th>ÜRÜN ADI</th><th>ÜRÜN KODU</th><th>KATEGORİ</th><th>STOK MİKTARI</th><th>BİRİM FİYAT</th><th>DURUM</th></tr></thead><tbody><tr *ngFor="let product of filteredProducts"><td><div class="table-product"><span>{{ product.name.slice(0,1) }}</span><strong>{{ product.name }}</strong></div></td><td class="muted-cell">{{ product.sku }}</td><td>{{ product.category }}</td><td><strong>{{ product.quantity }}</strong> <span class="muted-cell">{{ product.unit }}</span></td><td>{{ product.price | currency:'EUR':'symbol':'1.2-2':'tr-TR' }}</td><td><span class="status-badge" [class.healthy-badge]="productStatus(product) === 'Normal'" [class.empty-badge]="productStatus(product) === 'Tükendi'">{{ productStatus(product) }}</span></td></tr><tr *ngIf="filteredProducts.length === 0"><td colspan="6"><div class="empty-state">Aramana uygun ürün bulunamadı.</div></td></tr></tbody></table></div>
               <div class="table-footer"><span>Ürün ve stok bilgileri backend veritabanından yüklenir.</span><span>{{ filteredProducts.length }} kayıt</span></div>
             </article>
@@ -163,15 +163,15 @@ interface Product {
             <div class="inline-info"><span>ⓘ</span> Zaman aralığına göre stok hareketi ve tüketim raporları, gerçek hareket kayıtları oluştuğunda eklenecek.</div>
           </section>
         </div>
-        <footer class="app-footer"><span>© 2026 BüfeStock</span><span>Basit stok yönetimi, net kontrol.</span><span><i></i> Sistem arayüzü hazır</span></footer>
+        <footer class="app-footer"><span>© 2026 BarStock</span><span>Bar envanteri ve operasyon yönetimi.</span><span><i></i> Sistem arayüzü hazır</span></footer>
       </main>
     </div>
 
     <div class="modal-backdrop" *ngIf="productModalOpen" (click)="closeProductModal()">
       <section class="modal-card" (click)="$event.stopPropagation()">
         <div class="modal-head"><div><span class="overline">ENVANTERE EKLE</span><h2>Yeni ürün</h2><p>Ürün kartı için temel bilgileri gir.</p></div><button class="modal-close" (click)="closeProductModal()">×</button></div>
-        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option><option>kg</option></select></label><label>Birim maliyet (€ / seçili birim)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div><div class="form-row" *ngIf="draft.unit === 'ml'"><label>Bir şişe (ml)<input type="number" min="1" [(ngModel)]="draft.bottleMl" /></label><label>Bir kolideki şişe sayısı<input type="number" min="1" [(ngModel)]="draft.bottlesPerCase" /></label></div></div>
-        <div class="modal-note">Ürün kaydı backend'e gönderilir. Stok miktarı seçilen temel birimde tutulur.</div>
+        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. London Dry Gin" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option><option>kg</option></select></label><label>Birim maliyet (€ / seçili birim)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div><div class="form-row" *ngIf="draft.unit === 'ml'"><label>Bir şişe (ml)<input type="number" min="1" [(ngModel)]="draft.bottleMl" /></label><label>Bir kolideki şişe sayısı<input type="number" min="1" [(ngModel)]="draft.bottlesPerCase" /></label></div></div>
+        <div class="modal-note">Envanter kaydı backend'e gönderilir. Miktar seçilen temel birimde tutulur.</div>
         <div class="modal-actions"><button class="cancel-btn" (click)="closeProductModal()">Vazgeç</button><button class="primary-btn" [disabled]="!draft.name.trim()" (click)="saveDraft()">Ürünü kaydet</button></div>
       </section>
     </div>
@@ -232,16 +232,16 @@ export class AppComponent {
   todayLabel = new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' }).format(new Date());
 
   products: Product[] = [
-    { id: 1, name: 'Su 0.5 L', sku: 'ICE-001', category: 'İçecek', unit: 'adet', quantity: 84, minQuantity: 24, price: 7.5 },
-    { id: 2, name: 'Kola 330 ml', sku: 'ICE-002', category: 'İçecek', unit: 'adet', quantity: 18, minQuantity: 24, price: 35 },
-    { id: 3, name: 'Ayran 200 ml', sku: 'ICE-003', category: 'İçecek', unit: 'adet', quantity: 32, minQuantity: 12, price: 12 },
-    { id: 4, name: 'Soğuk Çay', sku: 'ICE-004', category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 12, price: 30 },
-    { id: 5, name: 'Tost Ekmeği', sku: 'GID-001', category: 'Gıda', unit: 'paket', quantity: 14, minQuantity: 8, price: 42 },
-    { id: 6, name: 'Kaşar Peyniri', sku: 'GID-002', category: 'Gıda', unit: 'kg', quantity: 3, minQuantity: 2, price: 310 },
-    { id: 7, name: 'Patates Cipsi', sku: 'ATI-001', category: 'Atıştırmalık', unit: 'adet', quantity: 26, minQuantity: 10, price: 32 },
-    { id: 8, name: 'Çikolata', sku: 'ATI-002', category: 'Atıştırmalık', unit: 'adet', quantity: 9, minQuantity: 12, price: 25 },
-    { id: 9, name: 'Peçete', sku: 'SAR-001', category: 'Sarf Malzeme', unit: 'paket', quantity: 16, minQuantity: 5, price: 18 },
-    { id: 10, name: 'Plastik Bardak', sku: 'SAR-002', category: 'Sarf Malzeme', unit: 'paket', quantity: 0, minQuantity: 4, price: 24 }
+    { id: 1, name: 'London Dry Gin 700 ml', sku: 'ICE-001', category: 'Distile İçecekler', unit: 'adet', quantity: 84, minQuantity: 24, price: 7.5 },
+    { id: 2, name: 'Tonic Water 200 ml', sku: 'ICE-002', category: 'Distile İçecekler', unit: 'adet', quantity: 18, minQuantity: 24, price: 35 },
+    { id: 3, name: 'Lime Juice 1 L', sku: 'ICE-003', category: 'Distile İçecekler', unit: 'adet', quantity: 32, minQuantity: 12, price: 12 },
+    { id: 4, name: 'Elderflower Şurubu', sku: 'ICE-004', category: 'Miks & Şuruplar', unit: 'adet', quantity: 0, minQuantity: 12, price: 30 },
+    { id: 5, name: 'Limon', sku: 'GID-001', category: 'Miks & Şuruplar', unit: 'paket', quantity: 14, minQuantity: 8, price: 42 },
+    { id: 6, name: 'Taze Nane', sku: 'GID-002', category: 'Garnitür & Taze Ürün', unit: 'g', quantity: 800, minQuantity: 2, price: 310 },
+    { id: 7, name: 'Lager Bira 500 ml', sku: 'ATI-001', category: 'Garnitür & Taze Ürün', unit: 'adet', quantity: 26, minQuantity: 10, price: 32 },
+    { id: 8, name: 'Kuru Portakal', sku: 'ATI-002', category: 'Garnitür & Taze Ürün', unit: 'g', quantity: 250, minQuantity: 12, price: 25 },
+    { id: 9, name: 'Kokteyl Peçetesi', sku: 'SAR-001', category: 'Sarf & Sunum', unit: 'adet', quantity: 16, minQuantity: 5, price: 18 },
+    { id: 10, name: 'Pipet', sku: 'SAR-002', category: 'Sarf & Sunum', unit: 'paket', quantity: 0, minQuantity: 4, price: 24 }
   ];
 
   movements = [
@@ -258,7 +258,7 @@ export class AppComponent {
     { name: 'Sarf Malzeme', icon: '▧', description: 'Günlük işletme sarfları' }
   ];
 
-  draft = { name: '', sku: '', category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
+  draft = { name: '', sku: '', category: 'Miks & Şuruplar', unit: 'ml', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
 
   get pageTitle(): string {
     return ({ dashboard: 'Genel Bakış', products: 'Ürünler', stock: 'Stok Durumu', categories: 'Kategoriler', reports: 'Raporlar', operations: 'Operasyonlar' } as Record<Page, string>)[this.page];
@@ -306,7 +306,7 @@ export class AppComponent {
     this.productFilter = 'all';
   }
   openProductModal(): void {
-    this.draft = { name: '', sku: 'UR-' + String(this.products.length + 1).padStart(3, '0'), category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
+    this.draft = { name: '', sku: 'UR-' + String(this.products.length + 1).padStart(3, '0'), category: 'Distile İçecekler', unit: 'adet', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
     this.productModalOpen = true;
   }
   closeProductModal(): void { this.productModalOpen = false; }
