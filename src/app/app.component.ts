@@ -166,7 +166,7 @@ interface Product {
     <div class="modal-backdrop" *ngIf="productModalOpen" (click)="closeProductModal()">
       <section class="modal-card" (click)="$event.stopPropagation()">
         <div class="modal-head"><div><span class="overline">ENVANTERE EKLE</span><h2>Yeni ürün</h2><p>Ürün kartı için temel bilgileri gir.</p></div><button class="modal-close" (click)="closeProductModal()">×</button></div>
-        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option></select></label><label>Birim maliyet (€/temel birim)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div></div>
+        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option></select></label><label>Birim maliyet (€/temel birim)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div><div class="form-row" *ngIf="draft.unit === 'ml'"><label>Bir şişe (ml)<input type="number" min="1" [(ngModel)]="draft.bottleMl" /></label><label>Bir kolideki şişe sayısı<input type="number" min="1" [(ngModel)]="draft.bottlesPerCase" /></label></div></div>
         <div class="modal-note">Ürün kaydı backend'e gönderilir. Stok miktarı seçilen temel birimde tutulur.</div>
         <div class="modal-actions"><button class="cancel-btn" (click)="closeProductModal()">Vazgeç</button><button class="primary-btn" [disabled]="!draft.name.trim()" (click)="saveDraft()">Örnek ürünü ekle</button></div>
       </section>
@@ -254,7 +254,7 @@ export class AppComponent {
     { name: 'Sarf Malzeme', icon: '▧', description: 'Günlük işletme sarfları' }
   ];
 
-  draft = { name: '', sku: '', category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 0, price: 0 };
+  draft = { name: '', sku: '', category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
 
   get pageTitle(): string {
     return ({ dashboard: 'Genel Bakış', products: 'Ürünler', stock: 'Stok Durumu', categories: 'Kategoriler', reports: 'Raporlar' } as Record<Page, string>)[this.page];
@@ -302,7 +302,7 @@ export class AppComponent {
     this.productFilter = 'all';
   }
   openProductModal(): void {
-    this.draft = { name: '', sku: 'UR-' + String(this.products.length + 1).padStart(3, '0'), category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 0, price: 0 };
+    this.draft = { name: '', sku: 'UR-' + String(this.products.length + 1).padStart(3, '0'), category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
     this.productModalOpen = true;
   }
   closeProductModal(): void { this.productModalOpen = false; }
@@ -317,7 +317,10 @@ export class AppComponent {
       baseUnit,
       minStockBase: this.draft.minQuantity,
       costPerBaseUnitEur: this.draft.price,
-      packagingUnits: []
+      packagingUnits: baseUnit === 'ML' ? [
+        { code: 'BOTTLE', label: `Şişe (${this.draft.bottleMl} ml)`, factorToBase: this.draft.bottleMl },
+        { code: 'CASE', label: `Koli (${this.draft.bottlesPerCase} × ${this.draft.bottleMl} ml)`, factorToBase: this.draft.bottleMl * this.draft.bottlesPerCase }
+      ] : []
     }).subscribe({
       next: () => {
         this.productModalOpen = false;
