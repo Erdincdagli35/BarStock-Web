@@ -317,6 +317,8 @@ export class AppComponent {
       baseUnit,
       minStockBase: this.draft.minQuantity,
       costPerBaseUnitEur: this.draft.price,
+      initialStockBase: this.draft.quantity,
+      initialLocationCode: 'WAREHOUSE',
       packagingUnits: baseUnit === 'ML' ? [
         { code: 'BOTTLE', label: `Şişe (${this.draft.bottleMl} ml)`, factorToBase: this.draft.bottleMl },
         { code: 'CASE', label: `Koli (${this.draft.bottlesPerCase} × ${this.draft.bottleMl} ml)`, factorToBase: this.draft.bottleMl * this.draft.bottlesPerCase }
