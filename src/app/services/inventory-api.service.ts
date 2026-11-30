@@ -5,12 +5,12 @@ import { Observable } from 'rxjs';
 export type BaseUnit = 'ML' | 'G' | 'PCS';
 
 export interface CategoryDto {
-  id?: number;
+  id: number;
   name: string;
 }
 
 export interface PackagingUnitDto {
-  id: number;
+  id?: number;
   code: string;
   label: string;
   factorToBase: number;
