@@ -2,8 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { InventoryApiService, ProductDto } from './services/inventory-api.service';
 import { FormsModule } from '@angular/forms';
+import { StockOperationsComponent } from './stock-operations.component';
 
-type Page = 'dashboard' | 'products' | 'stock' | 'categories' | 'reports';
+type Page = 'dashboard' | 'products' | 'stock' | 'categories' | 'reports' | 'operations';
 type ProductStatus = 'Normal' | 'Kritik' | 'Tükendi';
 
 interface Product {
@@ -20,7 +21,7 @@ interface Product {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, StockOperationsComponent],
   template: `
     <div class="app-shell">
       <aside class="sidebar" [class.sidebar-open]="mobileMenuOpen">
@@ -42,6 +43,7 @@ interface Product {
           <button [class.active]="page === 'stock'" (click)="navigate('stock')"><span class="nav-icon">▤</span><span>Stok Durumu</span><span class="nav-dot"></span></button>
           <button [class.active]="page === 'categories'" (click)="navigate('categories')"><span class="nav-icon">◫</span><span>Kategoriler</span></button>
           <button [class.active]="page === 'reports'" (click)="navigate('reports')"><span class="nav-icon">▥</span><span>Raporlar</span></button>
+          <button [class.active]="page === 'operations'" (click)="navigate('operations')"><span class="nav-icon">⇄</span><span>Operasyonlar</span></button>
         </nav>
 
         <div class="sidebar-bottom">
@@ -152,6 +154,8 @@ interface Product {
             <div class="inline-info"><span>ⓘ</span> Kategori oluşturma ve düzenleme işlemleri backend API hazır olduğunda bağlanacak.</div>
           </section>
 
+          <section *ngIf="page === 'operations'"><app-stock-operations></app-stock-operations></section>
+
           <section *ngIf="page === 'reports'">
             <div class="page-heading"><div><div class="overline">İŞLETME ANALİZİ</div><h1>Raporlar</h1><p>Stok yapını tek ekranda değerlendir.</p></div><span class="soft-count">Örnek rapor</span></div>
             <div class="stats-grid report-stats"><article class="stat-card"><div class="stat-top"><span>Toplam stok değeri</span><span class="stat-icon violet">€</span></div><div class="stat-value">{{ stockValue | currency:'EUR':'symbol':'1.0-0':'tr-TR' }}</div><div class="stat-foot">Örnek birim fiyatlar üzerinden</div></article><article class="stat-card"><div class="stat-top"><span>Ürün çeşidi</span><span class="stat-icon green">▦</span></div><div class="stat-value">{{ products.length }}</div><div class="stat-foot">Kayıtlı örnek ürün sayısı</div></article><article class="stat-card"><div class="stat-top"><span>Stokta olmayan</span><span class="stat-icon amber">!</span></div><div class="stat-value">{{ emptyCount }}</div><div class="stat-foot">Yeniden tedarik gerektiren ürün</div></article></div>
@@ -166,7 +170,7 @@ interface Product {
     <div class="modal-backdrop" *ngIf="productModalOpen" (click)="closeProductModal()">
       <section class="modal-card" (click)="$event.stopPropagation()">
         <div class="modal-head"><div><span class="overline">ENVANTERE EKLE</span><h2>Yeni ürün</h2><p>Ürün kartı için temel bilgileri gir.</p></div><button class="modal-close" (click)="closeProductModal()">×</button></div>
-        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option></select></label><label>Birim maliyet (€/temel birim)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div><div class="form-row" *ngIf="draft.unit === 'ml'"><label>Bir şişe (ml)<input type="number" min="1" [(ngModel)]="draft.bottleMl" /></label><label>Bir kolideki şişe sayısı<input type="number" min="1" [(ngModel)]="draft.bottlesPerCase" /></label></div></div>
+        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option><option>kg</option></select></label><label>Birim maliyet (€ / seçili birim)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div><div class="form-row" *ngIf="draft.unit === 'ml'"><label>Bir şişe (ml)<input type="number" min="1" [(ngModel)]="draft.bottleMl" /></label><label>Bir kolideki şişe sayısı<input type="number" min="1" [(ngModel)]="draft.bottlesPerCase" /></label></div></div>
         <div class="modal-note">Ürün kaydı backend'e gönderilir. Stok miktarı seçilen temel birimde tutulur.</div>
         <div class="modal-actions"><button class="cancel-btn" (click)="closeProductModal()">Vazgeç</button><button class="primary-btn" [disabled]="!draft.name.trim()" (click)="saveDraft()">Ürünü kaydet</button></div>
       </section>
@@ -257,7 +261,7 @@ export class AppComponent {
   draft = { name: '', sku: '', category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
 
   get pageTitle(): string {
-    return ({ dashboard: 'Genel Bakış', products: 'Ürünler', stock: 'Stok Durumu', categories: 'Kategoriler', reports: 'Raporlar' } as Record<Page, string>)[this.page];
+    return ({ dashboard: 'Genel Bakış', products: 'Ürünler', stock: 'Stok Durumu', categories: 'Kategoriler', reports: 'Raporlar', operations: 'Operasyonlar' } as Record<Page, string>)[this.page];
   }
   get totalUnits(): number { return this.products.reduce((sum, product) => sum + product.quantity, 0); }
   get stockValue(): number { return this.products.reduce((sum, product) => sum + product.quantity * product.price, 0); }
@@ -309,19 +313,22 @@ export class AppComponent {
   saveDraft(): void {
     if (!this.draft.name.trim()) return;
     const category = this.categoryMeta.find(item => item.name === this.draft.category) as (typeof this.categoryMeta[number] & { id?: number }) | undefined;
-    const baseUnit = this.draft.unit === 'ml' ? 'ML' : this.draft.unit === 'g' ? 'G' : 'PCS';
+    const baseUnit = this.draft.unit === 'ml' ? 'ML' : (this.draft.unit === 'g' || this.draft.unit === 'kg') ? 'G' : 'PCS';
+    const unitFactor = this.draft.unit === 'kg' ? 1000 : 1;
     this.inventoryApi.createProduct({
       sku: this.draft.sku,
       name: this.draft.name.trim(),
       categoryId: category?.id ?? null,
       baseUnit,
-      minStockBase: this.draft.minQuantity,
-      costPerBaseUnitEur: this.draft.price,
-      initialStockBase: this.draft.quantity,
+      minStockBase: this.draft.minQuantity * unitFactor,
+      costPerBaseUnitEur: this.draft.price / unitFactor,
+      initialStockBase: this.draft.quantity * unitFactor,
       initialLocationCode: 'WAREHOUSE',
       packagingUnits: baseUnit === 'ML' ? [
         { code: 'BOTTLE', label: `Şişe (${this.draft.bottleMl} ml)`, factorToBase: this.draft.bottleMl },
         { code: 'CASE', label: `Koli (${this.draft.bottlesPerCase} × ${this.draft.bottleMl} ml)`, factorToBase: this.draft.bottleMl * this.draft.bottlesPerCase }
+      ] : baseUnit === 'G' && this.draft.unit === 'kg' ? [
+        { code: 'KG', label: 'Kilogram (1 kg)', factorToBase: 1000 }
       ] : []
     }).subscribe({
       next: () => {
