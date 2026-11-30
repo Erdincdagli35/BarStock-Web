@@ -170,7 +170,7 @@ interface Product {
     <div class="modal-backdrop" *ngIf="productModalOpen" (click)="closeProductModal()">
       <section class="modal-card" (click)="$event.stopPropagation()">
         <div class="modal-head"><div><span class="overline">ENVANTERE EKLE</span><h2>Yeni ürün</h2><p>Ürün kartı için temel bilgileri gir.</p></div><button class="modal-close" (click)="closeProductModal()">×</button></div>
-        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option></select></label><label>Birim maliyet (€/temel birim)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div><div class="form-row" *ngIf="draft.unit === 'ml'"><label>Bir şişe (ml)<input type="number" min="1" [(ngModel)]="draft.bottleMl" /></label><label>Bir kolideki şişe sayısı<input type="number" min="1" [(ngModel)]="draft.bottlesPerCase" /></label></div></div>
+        <div class="modal-form"><label>Ürün adı<input [(ngModel)]="draft.name" placeholder="Örn. Maden suyu" /></label><div class="form-row"><label>Ürün kodu<input [(ngModel)]="draft.sku" placeholder="UR-010" /></label><label>Kategori<select [(ngModel)]="draft.category"><option *ngFor="let category of categorySummary" [value]="category.name">{{ category.name }}</option></select></label></div><div class="form-row"><label>Stok miktarı<input type="number" min="0" [(ngModel)]="draft.quantity" /></label><label>Minimum stok<input type="number" min="0" [(ngModel)]="draft.minQuantity" /></label></div><div class="form-row"><label>Birim<select [(ngModel)]="draft.unit"><option>adet</option><option>ml</option><option>g</option><option>kg</option></select></label><label>Birim maliyet (€ / seçili birim)<input type="number" min="0" step="0.01" [(ngModel)]="draft.price" /></label></div><div class="form-row" *ngIf="draft.unit === 'ml'"><label>Bir şişe (ml)<input type="number" min="1" [(ngModel)]="draft.bottleMl" /></label><label>Bir kolideki şişe sayısı<input type="number" min="1" [(ngModel)]="draft.bottlesPerCase" /></label></div></div>
         <div class="modal-note">Ürün kaydı backend'e gönderilir. Stok miktarı seçilen temel birimde tutulur.</div>
         <div class="modal-actions"><button class="cancel-btn" (click)="closeProductModal()">Vazgeç</button><button class="primary-btn" [disabled]="!draft.name.trim()" (click)="saveDraft()">Ürünü kaydet</button></div>
       </section>
@@ -313,7 +313,8 @@ export class AppComponent {
   saveDraft(): void {
     if (!this.draft.name.trim()) return;
     const category = this.categoryMeta.find(item => item.name === this.draft.category) as (typeof this.categoryMeta[number] & { id?: number }) | undefined;
-    const baseUnit = this.draft.unit === 'ml' ? 'ML' : this.draft.unit === 'g' ? 'G' : 'PCS';
+    const baseUnit = this.draft.unit === 'ml' ? 'ML' : (this.draft.unit === 'g' || this.draft.unit === 'kg') ? 'G' : 'PCS';
+    const unitFactor = this.draft.unit === 'kg' ? 1000 : 1;
     this.inventoryApi.createProduct({
       sku: this.draft.sku,
       name: this.draft.name.trim(),
