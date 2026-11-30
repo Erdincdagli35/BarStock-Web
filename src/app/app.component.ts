@@ -2,8 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { InventoryApiService, ProductDto } from './services/inventory-api.service';
 import { FormsModule } from '@angular/forms';
+import { StockOperationsComponent } from './stock-operations.component';
 
-type Page = 'dashboard' | 'products' | 'stock' | 'categories' | 'reports';
+type Page = 'dashboard' | 'products' | 'stock' | 'categories' | 'reports' | 'operations';
 type ProductStatus = 'Normal' | 'Kritik' | 'Tükendi';
 
 interface Product {
@@ -20,7 +21,7 @@ interface Product {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, StockOperationsComponent],
   template: `
     <div class="app-shell">
       <aside class="sidebar" [class.sidebar-open]="mobileMenuOpen">
@@ -42,6 +43,7 @@ interface Product {
           <button [class.active]="page === 'stock'" (click)="navigate('stock')"><span class="nav-icon">▤</span><span>Stok Durumu</span><span class="nav-dot"></span></button>
           <button [class.active]="page === 'categories'" (click)="navigate('categories')"><span class="nav-icon">◫</span><span>Kategoriler</span></button>
           <button [class.active]="page === 'reports'" (click)="navigate('reports')"><span class="nav-icon">▥</span><span>Raporlar</span></button>
+          <button [class.active]="page === 'operations'" (click)="navigate('operations')"><span class="nav-icon">⇄</span><span>Operasyonlar</span></button>
         </nav>
 
         <div class="sidebar-bottom">
@@ -152,6 +154,8 @@ interface Product {
             <div class="inline-info"><span>ⓘ</span> Kategori oluşturma ve düzenleme işlemleri backend API hazır olduğunda bağlanacak.</div>
           </section>
 
+          <section *ngIf="page === 'operations'"><app-stock-operations></app-stock-operations></section>
+
           <section *ngIf="page === 'reports'">
             <div class="page-heading"><div><div class="overline">İŞLETME ANALİZİ</div><h1>Raporlar</h1><p>Stok yapını tek ekranda değerlendir.</p></div><span class="soft-count">Örnek rapor</span></div>
             <div class="stats-grid report-stats"><article class="stat-card"><div class="stat-top"><span>Toplam stok değeri</span><span class="stat-icon violet">€</span></div><div class="stat-value">{{ stockValue | currency:'EUR':'symbol':'1.0-0':'tr-TR' }}</div><div class="stat-foot">Örnek birim fiyatlar üzerinden</div></article><article class="stat-card"><div class="stat-top"><span>Ürün çeşidi</span><span class="stat-icon green">▦</span></div><div class="stat-value">{{ products.length }}</div><div class="stat-foot">Kayıtlı örnek ürün sayısı</div></article><article class="stat-card"><div class="stat-top"><span>Stokta olmayan</span><span class="stat-icon amber">!</span></div><div class="stat-value">{{ emptyCount }}</div><div class="stat-foot">Yeniden tedarik gerektiren ürün</div></article></div>
@@ -257,7 +261,7 @@ export class AppComponent {
   draft = { name: '', sku: '', category: 'İçecek', unit: 'adet', quantity: 0, minQuantity: 0, price: 0, bottleMl: 700, bottlesPerCase: 6 };
 
   get pageTitle(): string {
-    return ({ dashboard: 'Genel Bakış', products: 'Ürünler', stock: 'Stok Durumu', categories: 'Kategoriler', reports: 'Raporlar' } as Record<Page, string>)[this.page];
+    return ({ dashboard: 'Genel Bakış', products: 'Ürünler', stock: 'Stok Durumu', categories: 'Kategoriler', reports: 'Raporlar', operations: 'Operasyonlar' } as Record<Page, string>)[this.page];
   }
   get totalUnits(): number { return this.products.reduce((sum, product) => sum + product.quantity, 0); }
   get stockValue(): number { return this.products.reduce((sum, product) => sum + product.quantity * product.price, 0); }
