@@ -10,7 +10,7 @@ export interface CategoryDto {
 }
 
 export interface PackagingUnitDto {
-  id?: number;
+  id: number;
   code: string;
   label: string;
   factorToBase: number;
